@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ezra explique · Fabrique tes « Et si… » en 3D</title>
+<meta name="description" content="Le pack pour fabriquer tes propres simulations « Et si… » en 3D, en code, avec ton IA. Guide PDF et atelier complet. 9,99 €, paiement unique.">
+<meta property="og:title" content="Fabrique tes « Et si… » en 3D">
+<meta property="og:description" content="Guide PDF et atelier complet. 9,99 €, paiement unique.">
+<meta property="og:image" content="media/film.jpg">
+<meta name="theme-color" content="#070914">
+<link rel="icon" href="media/avatar.jpg">
+<style>
+  :root { --nuit: #070914; --carte: #11162a; --bord: #252c49; --texte: #f5f7ff; --doux: #9aa3c4; --jaune: #ffd23f; --bleu: #3f8cff; --rouge: #ff2e4c; --menthe: #5ff0d6;
+          --titre: "Arial Black", "Avenir Next", "Segoe UI Black", "Segoe UI", Roboto, system-ui, sans-serif; }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--nuit); color: var(--texte); font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; line-height: 1.5; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { overflow-x: hidden; padding-bottom: 96px; }
+  a { color: inherit; text-decoration: none; }
+  .col { max-width: 560px; margin: 0 auto; padding: 0 18px; }
+  h1, h2, .gros { font-family: var(--titre); font-weight: 900; letter-spacing: -0.035em; line-height: 0.98; }
+  em { font-style: normal; color: var(--jaune); }
+
+  /* ---------- accroche : le film en fond ---------- */
+  .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; }
+  .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #070914cc 0%, #07091433 26%, #07091400 38%, #070914b3 54%, #070914f2 72%, #070914 100%); }
+  .hero::after { z-index: 1; }
+  .hero > * { position: relative; z-index: 2; }
+  .hero > video { position: absolute; z-index: 0; }
+  .marque { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; padding: 18px; }
+  .marque img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--jaune); }
+  .hero .bas { margin-top: auto; padding: 0 18px 30px; max-width: 560px; width: 100%; align-self: center; }
+  .pastille { display: inline-block; background: var(--jaune); color: var(--nuit); font-weight: 900; font-size: 11.5px; letter-spacing: 0.13em; padding: 4px 10px; border-radius: 7px; text-transform: uppercase; box-shadow: 0 3px 0 #b8900a; }
+  h1 { font-size: clamp(44px, 14.5vw, 76px); margin: 14px 0 12px; text-shadow: 0 4px 30px #000a; }
+  h1 span { display: block; animation: monte .6s cubic-bezier(.2,1.4,.4,1) backwards; }
+  h1 span:nth-child(2) { animation-delay: .12s; } h1 span:nth-child(3) { animation-delay: .24s; }
+  @keyframes monte { from { opacity: 0; transform: translateY(26px) scale(.96); } }
+  .hero p { font-size: 17px; color: #dfe4f7; max-width: 26em; text-shadow: 0 2px 12px #000c; }
+  .bouton { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; background: var(--jaune); color: var(--nuit); font-family: var(--titre); font-weight: 900; font-size: 19px; letter-spacing: -0.01em; padding: 17px 18px; border-radius: 16px; border: 0; cursor: pointer; box-shadow: 0 6px 0 #b8900a, 0 14px 34px #ffd23f40; transition: transform .1s, box-shadow .1s; }
+  .bouton:active { transform: translateY(4px); box-shadow: 0 2px 0 #b8900a; }
+  .bouton.attente { background: #2a3152; color: #b9c1e0; box-shadow: 0 6px 0 #171c33; cursor: default; }
+  .hero .bouton { margin-top: 20px; }
+  .hero .plus { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; margin-top: 12px; padding: 11px 14px; border: 1.5px solid var(--menthe); border-radius: 14px; color: var(--menthe); font-weight: 800; font-size: 15px; text-decoration: none; background: #0b1a1ccc; backdrop-filter: blur(4px); }
+  .hero .plus small { color: #b9c1e0; font-weight: 600; font-size: 12.5px; }
+  .fleche { text-align: center; color: var(--doux); font-size: 13px; margin-top: 16px; animation: rebond 1.6s infinite; }
+  @keyframes rebond { 50% { transform: translateY(6px); } }
+
+  /* ---------- le ruban des rangs ---------- */
+  .ruban { overflow: hidden; border-block: 1px solid var(--bord); background: #0b0f1f; padding: 15px 0; }
+  .ruban div { display: flex; gap: 12px; width: max-content; animation: defile 34s linear infinite; }
+  .ruban span { flex: none; background: var(--jaune); color: var(--nuit); font-family: var(--titre); font-weight: 900; font-size: 15px; letter-spacing: 0.02em; padding: 7px 14px; border-radius: 9px; }
+  .ruban span:nth-child(3n) { background: transparent; color: var(--jaune); outline: 1.5px solid var(--jaune); outline-offset: -1.5px; }
+  @keyframes defile { to { transform: translateX(-50%); } }
+
+  section { padding: 54px 0 0; }
+  h2 { font-size: clamp(32px, 9.6vw, 48px); margin-bottom: 10px; }
+  .sous { color: var(--doux); font-size: 16px; }
+
+  /* ---------- les styles : un téléphone, trois looks ---------- */
+  .scene { position: relative; margin: 24px auto 0; width: min(74vw, 330px); }
+  .tel { position: relative; aspect-ratio: 9 / 16; border-radius: 34px; overflow: hidden; background: #000; border: 5px solid #1c2340; box-shadow: 0 0 0 1.5px #39426b, 0 30px 80px #000c, 0 0 90px var(--halo, #3f8cff55); transition: box-shadow .5s; }
+  .tel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .28s; }
+  .tel video.vu { opacity: 1; }
+  .tel .eclair { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .tel .eclair.flash { animation: flash .35s; }
+  @keyframes flash { 0% { opacity: .75; } 100% { opacity: 0; } }
+  .onglets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 22px; }
+  .onglets button { font-family: var(--titre); font-weight: 900; font-size: 14px; padding: 13px 4px; border-radius: 13px; border: 1.5px solid var(--bord); background: var(--carte); color: var(--doux); cursor: pointer; position: relative; overflow: hidden; transition: color .2s, border-color .2s, transform .1s; }
+  .onglets button:active { transform: scale(.96); }
+  .onglets button.actif { color: var(--nuit); background: var(--jaune); border-color: var(--jaune); box-shadow: 0 4px 0 #b8900a; }
+  .onglets button i { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--nuit); width: 0; opacity: .55; }
+  .moments { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 14px -18px 0; padding: 0 18px 4px; }
+  .moments::-webkit-scrollbar { display: none; }
+  .moments button { flex: none; font: inherit; font-weight: 700; font-size: 13.5px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--bord); background: transparent; color: var(--doux); cursor: pointer; }
+  .moments button.actif { color: var(--texte); border-color: var(--texte); }
+  .legende { text-align: center; color: var(--doux); font-size: 14px; margin-top: 14px; min-height: 3em; }
+  .legende b { color: var(--texte); }
+
+  /* ---------- le pack ---------- */
+  .pack { background: linear-gradient(180deg, #171d38, #0e1326); border: 1.5px solid var(--jaune); border-radius: 28px; padding: 22px 20px 20px; margin-top: 26px; position: relative; box-shadow: 0 0 80px #ffd23f1c; }
+  .eventail { position: relative; height: 230px; margin: 6px 0 14px; }
+  .eventail img { position: absolute; left: 50%; top: 12px; height: 200px; border-radius: 10px; box-shadow: 0 12px 30px #000a; transform-origin: 50% 120%; transition: transform .7s cubic-bezier(.2,1.3,.4,1); transform: translateX(-50%); }
+  .vu .eventail img:nth-child(1) { transform: translateX(-50%) rotate(-13deg) translateX(-34px); }
+  .vu .eventail img:nth-child(2) { transform: translateX(-50%) rotate(13deg) translateX(34px); }
+  .vu .eventail img:nth-child(3) { transform: translateX(-50%) translateY(-6px) scale(1.06); }
+  .hud { background: #0a0e1dcc; border: 1px solid #2c3458; border-radius: 18px; padding: 14px 16px 16px; margin: 4px 0 16px; }
+  .hud small { display: block; font-weight: 800; font-size: 11.5px; letter-spacing: 0.2em; color: #c9d0ea; }
+  .hud .gros { font-size: 62px; display: flex; align-items: baseline; gap: 8px; line-height: 1; margin: 4px 0 8px; }
+  .hud .gros sup { font-size: 26px; letter-spacing: 0; }
+  .hud .barre { height: 5px; border-radius: 3px; background: #2a3152; overflow: hidden; margin-bottom: 10px; }
+  .hud .barre i { display: block; height: 100%; width: 100%; background: var(--jaune); }
+  .hud p { font-size: 13.5px; color: #c9d0ea; margin-top: 8px; }
+  .note { color: var(--doux); font-size: 12.5px; text-align: center; margin-top: 12px; }
+  .dedans { list-style: none; padding: 0; margin-top: 22px; display: grid; gap: 10px; }
+  .dedans li { background: var(--carte); border: 1px solid var(--bord); border-radius: 18px; padding: 15px 16px 15px 62px; position: relative; color: var(--doux); font-size: 14.5px; opacity: 0; transform: translateY(22px); transition: opacity .5s, transform .5s cubic-bezier(.2,1.2,.4,1); }
+  .dedans li.vu { opacity: 1; transform: none; }
+  .dedans li b { display: block; color: var(--texte); font-size: 16.5px; font-weight: 800; }
+  .dedans li::before { content: attr(data-n); position: absolute; left: 14px; top: 15px; width: 36px; height: 36px; border-radius: 10px; background: var(--bleu); color: #fff; font-family: var(--titre); font-weight: 900; font-size: 15px; display: grid; place-items: center; transform: rotate(-6deg); }
+  .dedans li:nth-child(3n+2)::before { background: var(--jaune); color: var(--nuit); transform: rotate(5deg); }
+  .dedans li:nth-child(3n)::before { background: var(--rouge); transform: rotate(-3deg); }
+  .formats li::before { font-size: 12px; letter-spacing: -0.02em; }
+
+  .addon { margin-top: 22px; border: 1.5px solid var(--menthe); border-radius: 22px; padding: 20px; background: linear-gradient(180deg, #12261f, #0e1326); box-shadow: 0 0 60px #5ff0d614; }
+  .addon small { font-size: 12px; letter-spacing: .14em; color: var(--menthe); font-weight: 800; }
+  .addon h3 { font-family: var(--titre); font-size: 22px; letter-spacing: -0.02em; margin: 6px 0 8px; }
+  .addon ul { list-style: none; margin: 0 0 14px; padding: 0; font-size: 15.5px; color: #dfe4f7; }
+  .addon li { padding: 4px 0 4px 24px; position: relative; }
+  .addon li::before { content: "✓"; position: absolute; left: 0; color: var(--menthe); font-weight: 900; }
+  .addon .note { font-size: 13px; color: #9aa3c7; margin: 0 0 14px; }
+  .addon .bouton { background: var(--menthe); box-shadow: 0 6px 0 #2a9e86, 0 14px 34px #5ff0d630; }
+  .addon .bouton:active { box-shadow: 0 2px 0 #2a9e86; }
+  .faut { margin-top: 22px; border: 1.5px dashed #3a4370; border-radius: 22px; padding: 20px; }
+  .faut h3 { font-family: var(--titre); font-size: 22px; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .faut .oui { font-size: 16.5px; color: #dfe4f7; }
+  .faut .oui b { color: var(--jaune); }
+  .faut .non { list-style: none; padding: 0; margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .faut .non li { font-weight: 800; font-size: 14px; color: #8b93b3; background: #151a2e; border-radius: 999px; padding: 7px 13px; text-decoration: line-through; text-decoration-color: var(--rouge); text-decoration-thickness: 2px; }
+  .faut .non li::before { content: "✕ "; color: var(--rouge); text-decoration: none; display: inline-block; margin-right: 4px; }
+
+  /* ---------- étapes ---------- */
+  .etapes { counter-reset: e; list-style: none; padding: 0; margin-top: 20px; display: grid; gap: 0; }
+  .etapes li { counter-increment: e; padding: 0 0 26px 58px; position: relative; color: var(--doux); font-size: 15px; }
+  .etapes li b { display: block; color: var(--texte); font-size: 18px; font-weight: 800; }
+  .etapes li::before { content: counter(e); position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--jaune); color: var(--nuit); font-family: var(--titre); font-weight: 900; display: grid; place-items: center; z-index: 1; }
+  .etapes li::after { content: ""; position: absolute; left: 19px; top: 40px; bottom: 0; width: 2px; background: var(--bord); }
+  .etapes li:last-child::after { display: none; }
+
+  /* ---------- questions ---------- */
+  details { border-bottom: 1px solid var(--bord); }
+  summary { list-style: none; cursor: pointer; font-weight: 800; font-size: 16.5px; padding: 17px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 24px; color: var(--jaune); font-weight: 900; transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--doux); font-size: 15px; padding-bottom: 17px; }
+
+  /* ---------- fin ---------- */
+  .fin { text-align: center; }
+  .fin h2 { font-size: clamp(38px, 12vw, 60px); }
+  .liens { display: grid; gap: 10px; margin-top: 44px; }
+  .lien { display: flex; align-items: center; gap: 14px; background: var(--carte); border: 1px solid var(--bord); border-radius: 18px; padding: 14px 16px; transition: border-color .2s, transform .1s; }
+  .lien:active { transform: scale(.98); } .lien:hover { border-color: var(--jaune); }
+  .lien svg { width: 26px; height: 26px; flex: none; fill: var(--texte); }
+  .lien b { display: block; font-size: 16px; text-align: left; }
+  .lien span { color: var(--doux); font-size: 13.5px; display: block; text-align: left; }
+  .lien i { margin-left: auto; font-style: normal; color: var(--jaune); font-size: 20px; }
+  footer { color: #5f6889; font-size: 12px; text-align: center; margin-top: 28px; }
+
+  /* ---------- barre d'achat collante ---------- */
+  .barre-achat { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: #070914ee; backdrop-filter: blur(12px); border-top: 1px solid var(--bord); transform: translateY(110%); transition: transform .35s cubic-bezier(.2,1.1,.4,1); }
+  .barre-achat.vu { transform: none; }
+  .barre-achat div { max-width: 524px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+  .barre-achat strong { font-family: var(--titre); font-size: 22px; letter-spacing: -0.03em; white-space: nowrap; }
+  .barre-achat small { display: block; color: var(--doux); font-size: 11px; font-family: "Segoe UI", system-ui, sans-serif; letter-spacing: 0; font-weight: 400; }
+  .barre-achat .bouton { padding: 13px 14px; font-size: 16px; box-shadow: 0 4px 0 #b8900a; }
+  .barre-achat .bouton.attente { box-shadow: 0 4px 0 #171c33; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } h1 span, .dedans li { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <video src="media/film.mp4" poster="media/film.jpg" autoplay muted loop playsinline></video>
+  <a class="marque" href="#"><img src="media/avatar.jpg" alt="">Ezra explique</a>
+  <div class="bas">
+    <span class="pastille">Le pack « Et si… »</span>
+    <h1><span>Fais tes</span><span><em>« Et si… »</em></span><span>en 3D.</span></h1>
+    <p>Pas de Blender. Pas de Higgsfield. Pas de montage. Tu donnes le dossier à ton IA, elle fait le film.</p>
+    <a class="bouton" data-achat href="#pack">Je veux le pack · 9,99 €</a>
+    <a class="plus" data-addon data-addon-bloc href="#">+ J'ajoute l'add-on · 3,99 € <small>voix, programmation, DM auto</small></a>
+    <div class="fleche">Regarde ce que ça donne ↓</div>
+  </div>
+</header>
+
+<div class="ruban" aria-hidden="true"><div id="ruban"></div></div>
+
+<section id="styles">
+  <div class="col">
+    <h2>Un film.<br><em>Trois styles.</em></h2>
+    <p class="sous">Le même plan, la même seconde. Touche un style : seul le look change.</p>
+    <div class="scene">
+      <div class="tel" id="tel">
+        <video data-style="lowpoly" muted loop playsinline preload="none" poster="media/style_lowpoly.jpg"></video>
+        <video data-style="blocky" muted loop playsinline preload="none" poster="media/style_blocky.jpg"></video>
+        <video data-style="mixte" class="vu" muted loop playsinline autoplay preload="auto" poster="media/style_mixte.jpg" src="media/extraits_mixte.mp4"></video>
+        <div class="eclair"></div>
+      </div>
+    </div>
+    <div class="onglets" id="onglets">
+      <button data-style="lowpoly">Low-poly<i></i></button>
+      <button data-style="blocky">Blocky<i></i></button>
+      <button data-style="mixte" class="actif">Mixte<i></i></button>
+    </div>
+    <div class="moments" id="moments"></div>
+    <p class="legende" id="legende"></p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2>Pas seulement<br><em>des « Et si… ».</em></h2>
+    <p class="sous">Mon film est un « Et si… », mais la méthode est la même pour toute vidéo 3D racontée : un texte, une voix, des scènes accrochées aux mots.</p>
+    <ul class="dedans formats">
+      <li data-n="POV"><b>Le POV catastrophe</b>« POV : un géant entre dans ta ville. » Tout en vue subjective, un danger qui grossit, un compteur de distance.</li>
+      <li data-n="?"><b>L'explication</b>« Ce qui se passe quand tu envoies une photo. » Un geste banal, et le monde invisible derrière, ralenti mille fois.</li>
+      <li data-n="×2"><b>La règle qui grossit</b>« Ta vitesse double toutes les 3 secondes. » Le format de mon film : il marche avec n'importe quelle règle.</li>
+      <li data-n="♪"><b>Sans voix</b>Musique, bruitages et sous-titres de trois mots. Le compteur raconte tout.</li>
+    </ul>
+    <p class="note" style="text-align:left;margin-top:14px">L'atelier fourni est celui de mon « Et si… », dans mes trois styles. Pour un autre format, tu gardes le moteur (compteur, sous-titres, son, outils) et tu changes l'histoire et le décor.</p>
+  </div>
+</section>
+
+<section id="pack">
+  <div class="col">
+    <h2>Tout ce que j'utilise.<br><em>Dans un seul pack.</em></h2>
+    <div class="pack" data-vu>
+      <div class="eventail">
+        <img src="media/guide_p1.jpg" alt="Une page du guide" loading="lazy">
+        <img src="media/guide_p2.jpg" alt="Une page du guide" loading="lazy">
+        <img src="media/guide_couv.jpg" alt="La couverture du guide" loading="lazy">
+      </div>
+      <div class="hud">
+        <small>LE PRIX</small>
+        <div class="gros">9,99<sup>€</sup></div>
+        <div class="barre"><i></i></div>
+        <span class="pastille">Paiement unique</span>
+        <p>Pas d'abonnement. Tu télécharges, c'est à toi.</p>
+      </div>
+      <a class="bouton" data-achat href="#">Acheter le pack</a>
+      <p class="note">PDF et dossier à télécharger tout de suite après le paiement.</p>
+    </div>
+
+    <ul class="dedans">
+      <li data-n="01"><b>Clé en main</b>Tu donnes le dossier à ton IA. Elle sait quoi faire : tout est écrit pour elle, tu n'as qu'à demander en français.</li>
+      <li data-n="02"><b>Mon film complet, à modifier</b>16 plans, le personnage, les décors, le compteur, les sous-titres. Tu changes l'histoire, pas le moteur.</li>
+      <li data-n="03"><b>Trois styles inclus</b>Low-poly, blocky, mixte. Un seul mot à changer.</li>
+      <li data-n="04"><b>Musique et bruitages inclus</b>Fabriqués par un script, calés tout seuls sur l'image. Aucun droit à payer.</li>
+      <li data-n="05"><b>Le guide, 30 pages</b>L'écriture qui retient jusqu'au bout, la voix, le rythme, et ce qui a raté chez moi.</li>
+      <li data-n="06"><b>Mes demandes prêtes à copier</b>Ce que je tape à mon IA, mot pour mot.</li>
+    </ul>
+
+    <div class="faut">
+      <h3>Ce qu'il te faut</h3>
+      <p class="oui">Un abonnement <b>Claude</b> ou <b>ChatGPT</b>, à partir d'environ 20 € par mois. <b>C'est tout.</b></p>
+      <ul class="non">
+        <li>Blender</li><li>Higgsfield</li><li>Logiciel de montage</li><li>Banque d'images</li><li>Savoir coder</li>
+      </ul>
+    </div>
+
+    <div class="addon" data-addon-bloc data-vu>
+      <small>EN OPTION · L'ADD-ON</small>
+      <h3>Après le film, le pilote automatique</h3>
+      <ul>
+        <li>La voix sur un modèle gratuit, contrôlée mot à mot</li>
+        <li>Programmer sur TikTok, YouTube et Instagram sans ouvrir les applis</li>
+        <li>Le premier commentaire qui fait répondre</li>
+        <li>« Commente un mot, reçois le lien en message privé »</li>
+        <li>Répondre aux commentaires : la méthode et les garde-fous</li>
+      </ul>
+      <p class="note">Un guide de 15 pages et quatre scripts. La programmation passe par un outil gratuit jusqu'à deux comptes.</p>
+      <a class="bouton" data-addon href="#">Ajouter l'add-on · 3,99 €</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2>Comment<br><em>ça marche.</em></h2>
+    <ol class="etapes">
+      <li><b>Tu écris une minute de texte.</b>Le guide te donne les règles et le contrôle.</li>
+      <li><b>Une voix le dit.</b>Chaque plan s'accroche à un mot de la voix.</li>
+      <li><b>Ton IA construit les scènes.</b>Tu regardes, tu corriges, en français.</li>
+      <li><b>Le film sort tout seul.</b>Avec ses sous-titres, son compteur et son mixage.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <h2>Questions.</h2>
+    <details><summary>Il faut savoir coder ?</summary><p>Non. Il faut savoir demander, regarder et corriger. C'est ton IA qui écrit le code ; le guide t'apprend quoi lui demander et quoi vérifier.</p></details>
+    <details><summary>Il me faut quoi ?</summary><p>Un ordinateur (Windows ou Mac) et un abonnement à une IA qui sait coder : Claude (Claude Code) ou ChatGPT (Codex), à partir d'environ 20 € par mois. Le reste est gratuit, et ton IA l'installe pour toi. Pas de Blender, pas de Higgsfield, pas de logiciel de montage.</p></details>
+    <details><summary>La voix est fournie ?</summary><p>Non. Une voix, c'est la signature d'une chaîne : le guide t'explique comment trouver la tienne et la faire jouer. Le reste du film (images, musique, bruitages, sous-titres) est dans l'atelier.</p></details>
+    <details><summary>Je peux publier et monétiser mes vidéos ?</summary><p>Oui. Les vidéos que tu fais avec le pack sont à toi. Tu ne peux simplement pas revendre ni partager le pack lui-même.</p></details>
+    <details data-addon-bloc><summary>Et pour publier, il y a quelque chose ?</summary><p>Oui, en option : l'add-on « Après le film, le pilote automatique », 3,99 €. La voix sur un modèle gratuit et son contrôle mot à mot, la programmation sur TikTok, YouTube et Instagram, le premier commentaire, les réponses aux commentaires (la méthode, pas un script tout fait) et « commente un mot, reçois le lien en message privé ». <a data-addon href="#" style="color:var(--jaune,#ffd23f);font-weight:700">Voir l'add-on · 3,99 €</a></p></details>
+    <details><summary>C'est un abonnement ?</summary><p>Non. Tu paies une fois, tu télécharges, c'est à toi.</p></details>
+  </div>
+</section>
+
+<section class="fin">
+  <div class="col">
+    <h2>Et si tu faisais<br><em>le tien ?</em></h2>
+    <a class="bouton" data-achat href="#" style="margin-top:22px">Acheter le pack · 9,99 €</a>
+
+    <nav class="liens">
+      <a class="lien" data-lien="tiktok" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M16.6 2h-3.3v13.4a2.8 2.8 0 1 1-2-2.7V9.3a6.1 6.1 0 1 0 5.3 6V8.6a7.4 7.4 0 0 0 4.3 1.4V6.7a4.3 4.3 0 0 1-4.3-4.7z"/></svg>
+        <div><b>TikTok</b><span data-nom></span></div><i>→</i>
+      </a>
+      <a class="lien" data-lien="youtube" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.7 12 4.7 12 4.7s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.700.5 8.5.5 8.5.5s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8zM9.8 15.3V8.7l5.700 3.300z"/></svg>
+        <div><b>YouTube</b><span data-nom></span></div><i>→</i>
+      </a>
+      <a class="lien" data-lien="instagram" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 7.3a4.700 4.700 0 1 0 0 9.400 4.700 4.700 0 0 0 0-9.400zm0 7.700a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.900a1.100 1.100 0 1 1-2.200 0 1.100 1.100 0 0 1 2.200 0zM21 8.200c-.1-1.500-.4-2.800-1.500-3.800C18.500 3.400 17.200 3 15.800 3 14.300 2.900 9.700 2.900 8.200 3 6.800 3 5.500 3.400 4.500 4.400S3.100 6.700 3 8.200c-.1 1.500-.1 6.100 0 7.600.1 1.500.4 2.800 1.500 3.800 1 1 2.300 1.400 3.700 1.400 1.500.1 6.100.1 7.600 0 1.500-.1 2.800-.4 3.800-1.400 1-1 1.400-2.300 1.400-3.800.1-1.500.1-6.100 0-7.600zm-2 9.200a3 3 0 0 1-1.700 1.700c-1.200.5-4 .4-5.300.4s-4.100.1-5.300-.4A3 3 0 0 1 5 17.400c-.5-1.200-.4-4-.4-5.400s-.1-4.100.4-5.300A3 3 0 0 1 6.700 5c1.200-.5 4-.4 5.300-.4s4.100-.1 5.300.4A3 3 0 0 1 19 6.700c.5 1.200.4 4 .4 5.300s.1 4.200-.4 5.400z"/></svg>
+        <div><b>Instagram</b><span data-nom></span></div><i>→</i>
+      </a>
+      <a class="lien" data-lien="facebook" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.800-3.900 1.100 0 2.200.2 2.200.2v2.500h-1.200c-1.200 0-1.600.8-1.600 1.600V12h2.800l-.4 2.900h-2.400v7A10 10 0 0 0 22 12z"/></svg>
+        <div><b>Facebook</b><span data-nom></span></div><i>→</i>
+      </a>
+    </nav>
+    <footer><p>© 2026 Ezra explique · <a href="mentions.html" style="color:inherit">Mentions légales</a></p></footer>
+  </div>
+</section>
+
+<div class="barre-achat" id="barre"><div>
+  <strong>9,99 €<small>paiement unique</small></strong>
+  <a class="bouton" data-achat href="#">Acheter le pack</a>
+</div></div>
+
+<script>
+  // ---------------- Réglages du site : tout ce qui peut changer est ici ----------------
+  const REGLAGES = {
+    payhip: "https://payhip.com/b/xoaZX", // lien du produit Payhip ; vide = bouton « bientôt ». La caisse Payhip s'ouvre par-dessus la page
+    tiktok: "ezra_explique",     // noms des comptes sans @ ; vide = le lien disparaît
+    youtube: "ezra_explique",
+    instagram: "ezra_explique",
+    facebook: "Ezra.Explique",
+    addon: "https://payhip.com/b/r9cnP", // add-on à 3,99 € ; vide = la question disparaît
+  };
+  // Les extraits : dans chaque vidéo media/extraits_<style>.mp4, les mêmes moments aux mêmes instants (secondes).
+  const MOMENTS = [
+    {t: 0, nom: "L'accroche"}, {t: 3, nom: "Tu rétrécis"}, {t: 9, nom: "La chute"}, {t: 12, nom: "La flaque"}, {t: 15, nom: "Les bactéries"},
+  ];
+  const STYLES = {
+    lowpoly: {halo: "#5ff0d655", texte: "<b>Low-poly.</b> Des facettes, des couleurs douces, une lumière chaude."},
+    blocky: {halo: "#ff2e4c55", texte: "<b>Blocky.</b> Tout en cubes, couleurs franches. Lisible en tout petit."},
+    mixte: {halo: "#3f8cff66", texte: "<b>Mixte.</b> Toi en blocs, le décor en facettes. Celui de mon film."},
+  };
+  const ARGUMENTS = ["CLÉ EN MAIN", "SANS BLENDER", "TON IA FAIT LE FILM", "SANS HIGGSFIELD", "LE FORMAT QUI FAIT DES MILLIONS DE VUES", "SANS MONTAGE", "3 STYLES INCLUS", "9,99 € UNE SEULE FOIS", "MUSIQUE ET BRUITAGES INCLUS", "ZÉRO DROIT À PAYER"];
+
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // liens des comptes et boutons d'achat
+  const adresses = {tiktok: (n) => "https://www.tiktok.com/@" + n, youtube: (n) => "https://www.youtube.com/@" + n, instagram: (n) => "https://www.instagram.com/" + n + "/", facebook: (n) => "https://www.facebook.com/" + n + "/"};
+  for (const a of $$("[data-lien]")) {
+    const r = a.dataset.lien, n = REGLAGES[r];
+    if (!n) { a.remove(); continue; }
+    a.href = adresses[r](n); $("[data-nom]", a).textContent = r === "facebook" ? "Ezra Explique" : "@" + n;
+  }
+  for (const b of $$("[data-achat]")) {
+    if (REGLAGES.payhip) {
+      // bouton Payhip : la caisse s'ouvre en surimpression sur notre page ; sans le script, le lien mène à la page Payhip
+      b.href = REGLAGES.payhip; b.classList.add("payhip-buy-button");
+      b.dataset.theme = "none"; b.dataset.product = REGLAGES.payhip.split("/b/")[1];
+    }
+    else if (b.closest(".hero")) b.textContent = "Voir le pack · 9,99 €";
+    else { b.classList.add("attente"); b.textContent = "Disponible très bientôt"; b.removeAttribute("href"); }
+  }
+
+  for (const a of $$("[data-addon]")) {
+    if (!REGLAGES.addon) continue;
+    a.href = REGLAGES.addon; a.classList.add("payhip-buy-button");
+    a.dataset.theme = "none"; a.dataset.product = REGLAGES.addon.split("/b/")[1];
+  }
+  if (!REGLAGES.addon) $$("[data-addon-bloc]").forEach((b) => b.remove());
+  if (REGLAGES.payhip || REGLAGES.addon) { const sc = document.createElement("script"); sc.src = "https://payhip.com/payhip.js"; document.body.appendChild(sc); }
+
+  // ruban des arguments (deux fois la liste, pour défiler sans couture)
+  $("#ruban").innerHTML = [...ARGUMENTS, ...ARGUMENTS].map((r) => `<span>${r}</span>`).join("");
+
+  // ---------------- le téléphone : trois styles synchrones ----------------
+  const tel = $("#tel"), videos = Object.fromEntries($$("video", tel).map((v) => [v.dataset.style, v]));
+  const eclair = $(".eclair", tel), legende = $("#legende");
+  let actif = "mixte", auto = true, depuis = performance.now();
+  const DUREE_AUTO = 4500;
+  const choisir = (style, parMain) => {
+    if (parMain) auto = false;
+    if (style === actif) return;
+    const avant = videos[actif], apres = videos[style];
+    if (!apres.getAttribute("src")) { apres.preload = "auto"; apres.src = `media/extraits_${style}.mp4`; apres.load(); }
+    const t = avant.currentTime;
+    const montrer = () => {
+      apres.currentTime = t; apres.play().catch(() => {});
+      apres.classList.add("vu"); avant.classList.remove("vu"); setTimeout(() => avant.pause(), 300);
+      eclair.classList.remove("flash"); void eclair.offsetWidth; eclair.classList.add("flash");
+    };
+    if (apres.readyState >= 2) montrer(); else apres.addEventListener("loadeddata", montrer, {once: true});
+    actif = style; depuis = performance.now();
+    for (const b of $$("#onglets button")) b.classList.toggle("actif", b.dataset.style === style);
+    tel.style.setProperty("--halo", STYLES[style].halo); legende.innerHTML = STYLES[style].texte;
+  };
+  for (const b of $$("#onglets button")) b.addEventListener("click", () => choisir(b.dataset.style, true));
+  legende.innerHTML = STYLES.mixte.texte;
+
+  // les moments (pastilles) : sautent dans l'extrait
+  const boiteMoments = $("#moments");
+  boiteMoments.innerHTML = MOMENTS.map((m, i) => `<button data-i="${i}">${m.nom}</button>`).join("");
+  boiteMoments.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const v = videos[actif]; v.currentTime = MOMENTS[+b.dataset.i].t + 0.05; v.play().catch(() => {});
+  });
+
+  // boucle d'affichage : style suivant tout seul tant qu'on n'a pas touché, moment en cours, jauge de l'onglet
+  const ordre = ["mixte", "lowpoly", "blocky"];
+  let visible = false;
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting; depuis = performance.now();
+    const v = videos[actif]; visible ? v.play().catch(() => {}) : v.pause();
+  }, {threshold: 0.35}).observe(tel);
+  const tic = () => {
+    const v = videos[actif], t = v.currentTime;
+    let k = 0; MOMENTS.forEach((m, i) => { if (t >= m.t) k = i; });
+    $$("button", boiteMoments).forEach((b, i) => b.classList.toggle("actif", i === k));
+    const jauge = $("#onglets button.actif i");
+    if (auto && visible) {
+      const p = (performance.now() - depuis) / DUREE_AUTO;
+      if (jauge) jauge.style.width = Math.min(100, p * 100) + "%";
+      if (p >= 1) choisir(ordre[(ordre.indexOf(actif) + 1) % 3], false);
+    } else if (jauge) jauge.style.width = "0";
+    requestAnimationFrame(tic);
+  };
+  requestAnimationFrame(tic);
+
+  // ---------------- apparitions au défilement, barre d'achat ----------------
+  const obs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("vu"); obs.unobserve(e.target); } }), {threshold: 0.25});
+  $$(".dedans li, [data-vu]").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 60 + "ms"; obs.observe(el); });
+  const barre = $("#barre");
+  new IntersectionObserver(([e]) => barre.classList.toggle("vu", !e.isIntersecting), {threshold: 0.05}).observe($(".hero"));
+</script>
+</body>
+</html>
